@@ -1,0 +1,21 @@
+{
+  "seed": 0,
+  "nocs_root": "../data/NOCS",
+  "camera25_ground_truth": "../data/deformnet_eval/nocs_results/val",
+  "frame_map": "real275_test_frames.json",
+  "predictions": {
+    "CleanPose": "../predictions/cleanpose",
+    "AG-Pose": "../predictions/agpose",
+    "DPDN": "../predictions/dpdn",
+    "HS-Pose": "../predictions/hspose/pred_result.pkl",
+    "MH6D": "../predictions/mh6d_real275/mh6d.pkl",
+    "FoundationPose": "../predictions/foundationpose",
+    "HS-Pose-CAMERA25": "../predictions/hspose_camera25/pred_result.pkl",
+    "MH6D-CAMERA25-seed0": "../predictions/mh6d_camera25_seeds/seed0.pkl",
+    "MH6D-CAMERA25-seed1": "../predictions/mh6d_camera25_seeds/seed1.pkl",
+    "MH6D-CAMERA25-seed2": "../predictions/mh6d_camera25_seeds/seed2.pkl",
+    "MH6D-CAMERA25-seed3": "../predictions/mh6d_camera25_seeds/seed3.pkl",
+    "MH6D-CAMERA25-seed4": "../predictions/mh6d_camera25_seeds/seed4.pkl",
+    "AG-Pose-HouseCat6D": "../predictions/agpose_housecat6d"
+  }
+}

@@ -1,0 +1,12 @@
+paths.json
+__pycache__/
+*.pkl
+*.pth
+*.pt
+*.zip
+tables/
+figures/
+RELEASE_CHECK.md
+predictions/
+data/
+.venv/

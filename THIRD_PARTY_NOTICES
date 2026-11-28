@@ -1,0 +1,10 @@
+Third-party notice
+
+peb/scoring.py is adapted from the evaluation code of the NOCS benchmark (https://github.com/hughw19/NOCS_CVPR2019), through the versions
+distributed with DPDN and MH6D. All are under the MIT License, with these copyright notices:
+
+  Copyright (c) 2019 He Wang, Srinath Sridhar, Jingwei Huang, Julien Valentin, Shuran Song, Leonidas J. Guibas from Stanford, Google, Princeton and FAIR (NOCS)
+  Copyright (c) 2022 Jiehong (Self-DPDN)
+  Copyright (c) 2023 Jian Liu (MH6D)
+
+The full permission notice is in the header of peb/scoring.py.
