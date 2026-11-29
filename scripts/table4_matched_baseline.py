@@ -1,5 +1,4 @@
-"""Table IV: direction-free baseline for the twist share (1,000 random axes per failing mug), random-axis oracle (20 seeded draws) and fixed-match oracles.
-Writes table4_matched_baseline.csv, table4_random_axis_oracle.csv, table4_fixed_match_oracles.csv and table4_large_swing.csv."""
+"""Table IV: direction-free twist baseline and the random-axis and fixed-match checks."""
 
 import numpy as np
 from scipy.spatial.transform import Rotation

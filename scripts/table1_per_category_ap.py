@@ -1,6 +1,4 @@
-"""Table I: 5 deg 2 cm AP per category and method (3D matching at IoU 0.1), and the ground-truth objects left without a matched prediction.
-
-Writes table1_per_category_ap.csv and table1_unmatched_ground_truth.csv."""
+"""Table I: 5 deg 2 cm AP per category and method."""
 
 import numpy as np
 

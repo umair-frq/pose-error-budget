@@ -1,4 +1,4 @@
-"""Table III: rotation errors of failing cameras (M1). Writes table3_camera_failures.csv."""
+"""Table III: rotation errors of failing cameras."""
 
 from peb.attribution import camera_failure_summary
 from peb.config import load_config, make_parser

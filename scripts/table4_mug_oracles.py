@@ -1,4 +1,4 @@
-"""Table IV: mug rotation error split into twist and swing (M2), and mug AP after correcting one component (M3). Writes table4_mug_oracles.csv."""
+"""Table IV: twist and swing of mug errors (M2) and AP after correcting each (M3)."""
 
 import numpy as np
 

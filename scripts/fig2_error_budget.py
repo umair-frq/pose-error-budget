@@ -1,7 +1,4 @@
-"""Figure 2: share of failing objects (5 deg 2 cm) caused by rotation only, translation only, or both, per category and method.
-
-The number above each bar is the count of failing objects (n_failing). Reads table2_error_budget.csv (match_iou 0.1, 5 deg 2 cm) from --out-dir and
-writes fig2_error_budget.pdf and .png to --figures-dir."""
+"""Fig. 2: share of failures caused by rotation only, translation only or both. Run after table2_error_budget."""
 
 import csv
 from pathlib import Path

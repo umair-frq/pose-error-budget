@@ -1,5 +1,4 @@
-"""Table I, optional rows: 5 deg 2 cm AP and camera budget on the CAMERA25 validation frames, for the prediction sets whose key contains CAMERA25
-(mean and sd over seeds). Writes table1_camera25.csv, table1_camera25_camera_budget.csv and table1_camera25_seeds.csv."""
+"""Table I, optional rows: AP and camera budget on CAMERA25 (mean and sd over seeds)."""
 
 import numpy as np
 

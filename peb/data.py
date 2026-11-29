@@ -33,11 +33,7 @@ RESULT_KEYS = ("gt_class_ids", "gt_RTs", "gt_scales", "gt_handle_visibility", "p
 
 
 def load_predictions(path: Path, cfg: Config | None = None) -> list[dict]:
-    """Per-frame result dicts of one method: a single pickle of all frames, a folder with one results_*.pkl per frame, or a predictions-only file.
-
-    A predictions-only file (as in the release asset) is a pickled dict with `frames` (result file names such as results_test_scene_1_0000.pkl) and
-    `predictions` (one dict per frame with pred_class_ids, pred_scores, pred_RTs and pred_scales). The ground truth of each frame is then read from the
-    segmentation results of the NOCS data (nocs_root/segmentation_results/test_trainedwithMask), which needs `cfg`."""
+    """Per-frame result dicts of one method: a single pickle of all frames, a folder with one results_*.pkl per frame, or a predictions-only file."""
     path = Path(path)
     if path.is_file():
         raw = load_pickle(path)
@@ -68,12 +64,7 @@ GT_KEYS = ("gt_class_ids", "gt_RTs", "gt_scales", "gt_handle_visibility")
 
 
 def load_camera25_predictions(cfg: Config, path: Path) -> list[dict]:
-    """Per-frame results on the CAMERA25 validation frames.
-
-    `path` is either a folder or pickle of complete results (as load_predictions), or a predictions-only pickle: a dict with `frames` (result file
-    names such as results_val_00000_0000.pkl) and `predictions` (one dict per frame with pred_class_ids, pred_scores, pred_bboxes, pred_RTs and
-    pred_scales). In the second case the ground truth of each frame is read from the folder camera25_ground_truth of the configuration
-    (nocs_results/val of deformnet_eval.zip; handle visibility is stored there, not in the NOCS gts.zip)."""
+    """Per-frame results on the CAMERA25 validation frames."""
     path = Path(path)
     if path.is_dir():
         return load_predictions(path)
@@ -96,10 +87,7 @@ def frame_key(result: dict) -> tuple:
 
 
 def frame_names(cfg: Config, method: str, results: list[dict], reference: list[dict]) -> list[str]:
-    """Frame name (scene_k_NNNN) of every frame of a method's results.
-
-    CleanPose files are named by frame. For the other methods the frame is found through its ground truth, using the
-    AG-Pose results (`reference`, in file order) and the frame map that gives the true frame name of each AG-Pose file."""
+    """Frame name (scene_k_NNNN) of every frame of a method's results."""
     if method == "CleanPose":
         files = sorted(Path(cfg.prediction(method)).glob("results_*.pkl"))
         if len(files) != len(results):
@@ -122,8 +110,7 @@ def scene_frame_numbers(cfg: Config, scene: int) -> list[int]:
 
 
 def frame_objects(folder: Path, number: str) -> tuple[np.ndarray, dict[int, str]]:
-    """Instance mask and object models of a REAL275 test frame: the mask holds the instance ids; the models map each instance id (first column of the
-    meta file) to the object model name (third column). A three-channel mask is read through its last channel, as in the NOCS code."""
+    """Instance mask of a REAL275 test frame and the object model of each instance id."""
     mask = cv2.imread(str(folder / f"{number}_mask.png"), -1)
     if mask.ndim == 3:
         mask = mask[:, :, 2]
@@ -148,12 +135,7 @@ def anchor_frames(cfg: Config, scene: int) -> set[int]:
 
 
 def load_exact_model_predictions(cfg: Config, folder: Path) -> list[dict]:
-    """Results of an exact-model pose method on the REAL275 test frames that are not anchor frames.
-
-    The ground truth and the object detections (class, score) come from the segmentation results of the NOCS data
-    (nocs_root/segmentation_results/test_trainedwithMask). The method's poses are read from folder/scene_k/NNNN.json: a list with one entry
-    per detection that was given a pose, holding `det` (detection index), `pose` (4x4), `center` (box centre offset, metres) and `ext`
-    (extents, metres). Frames without a file have no predictions."""
+    """Results of an exact-model pose method on the REAL275 test frames that are not anchor frames."""
     gt_keys = ("gt_class_ids", "gt_RTs", "gt_scales", "gt_handle_visibility")
     results = []
     for scene in range(1, 7):
@@ -185,9 +167,7 @@ def load_exact_model_predictions(cfg: Config, folder: Path) -> list[dict]:
 
 
 def instance_ids(mask: np.ndarray, models: dict[int, str], n_gt: int, frame: str) -> list[int]:
-    """Instance ids of the ground-truth objects of a REAL275 test frame, in ground-truth order.
-
-    These are the ids of the meta file that appear in the mask (255 is background); their number must equal the number of ground-truth objects."""
+    """Instance ids of the ground-truth objects of a REAL275 test frame, in ground-truth order."""
     ids = [i for i in np.unique(mask).tolist() if i in models]
     if len(ids) != n_gt:
         raise SystemExit(f"{frame}: the mask holds {len(ids)} objects but the ground truth has {n_gt}")

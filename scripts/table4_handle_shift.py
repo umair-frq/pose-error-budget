@@ -1,5 +1,4 @@
-"""Table IV: handle shift d = 2 r sin(tau / 2) of the twist component alone, r the handle radius of the mug model (farthest mesh vertex with x > 0
-from the y axis, in the x-z plane). Writes table4_handle_radius.csv and table4_handle_shift.csv."""
+"""Table IV: how far the twist error moves the mug handle."""
 
 from pathlib import Path
 

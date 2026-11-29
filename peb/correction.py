@@ -30,9 +30,7 @@ def corrected_rotation(twist_factor: float, swing_factor: float, error: Callable
 
 
 def correct(results: list[dict], matches: list[Match], relative_rotation: Callable[[Match], Rotation], category: int = MUG) -> list[dict]:
-    """Copy of the results in which the predicted rotation of every matched object of `category` is R_gt times relative_rotation(match).
-
-    Translation and size are unchanged; frames without a changed prediction are shared with the input."""
+    """Copy of the results in which the predicted rotation of every matched object of `category` is R_gt times relative_rotation(match)."""
     out, copied = list(results), set()
     for m in matches:
         if m.category != category:
@@ -67,11 +65,7 @@ def n_changed_matches(original: list[dict], corrected: list[dict], matches: list
 
 
 class FixedMatchScorer:
-    """Mug 5 deg 2 cm AP with the 3D matches fixed to those of the uncorrected predictions.
-
-    The matching at 3D IoU 0.1 is done once, which fixes the matched ground-truth objects and predictions of every frame. The pose stage
-    (rotation and translation errors, one-to-one matching at 5 deg 2 cm, AP) is then run within these sets for any corrected predictions, so a
-    correction changes the pose errors but never which objects and predictions are scored."""
+    """Mug 5 deg 2 cm AP with the 3D matches fixed to those of the uncorrected predictions."""
 
     def __init__(self, results: list[dict]) -> None:
         self.results = results

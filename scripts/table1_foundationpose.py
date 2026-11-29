@@ -1,5 +1,4 @@
-"""Table I, optional row: 5 deg 2 cm AP of FoundationPose with the exact object meshes on the REAL275 test frames that are not anchor frames, and its
-camera and mug budget. Writes table1_foundationpose.csv and table1_foundationpose_budget.csv."""
+"""Table I, optional row: FoundationPose with the exact object meshes."""
 
 import numpy as np
 

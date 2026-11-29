@@ -93,11 +93,7 @@ def iou_3d(pose_a: np.ndarray, pose_b: np.ndarray, extents_a: np.ndarray, extent
 
 def match_3d(gt_class_ids, gt_poses, gt_extents, gt_handle_visibility, pred_class_ids, pred_scores, pred_poses, pred_extents,
              iou_threshold: float, dataset: Dataset = REAL275) -> tuple[np.ndarray, np.ndarray]:
-    """Greedy one-to-one matching of predictions to ground-truth objects at 3D IoU `iou_threshold`.
-
-    Predictions are visited in order of decreasing score; each takes the unmatched ground-truth object of its own class with the highest IoU,
-    if that IoU is above the threshold (IoU values are held in single precision). Returns, for each ground-truth object, the index of its matched prediction in the score-sorted
-    order (-1 if none), and the sort order of the predictions (indices into the input), so that input index = order[matched index]."""
+    """Greedy one-to-one matching of predictions to ground-truth objects at 3D IoU `iou_threshold`."""
     n_pred, n_gt = len(pred_class_ids), len(gt_class_ids)
     order = np.argsort(pred_scores)[::-1] if n_pred else np.zeros(0, dtype=int)
     pred_class_ids, pred_poses, pred_extents = (np.asarray(x)[order] for x in (pred_class_ids, pred_poses, pred_extents))
@@ -123,9 +119,7 @@ def match_3d(gt_class_ids, gt_poses, gt_extents, gt_handle_visibility, pred_clas
 
 
 def pose_error(pose_a: np.ndarray, pose_b: np.ndarray, category: int, handle_visibility: int, dataset: Dataset = REAL275) -> tuple[float, float]:
-    """Rotation error (degrees) and translation error (centimetres) between two poses.
-
-    For symmetric categories (see Dataset) only the angle between the object y axes is scored."""
+    """Rotation error (degrees) and translation error (centimetres) between two poses."""
     if not (np.isfinite(pose_a).all() and np.isfinite(pose_b).all()):
         raise ValueError("a pose has non-finite entries")
     rot_a, rot_b = pose_a[:3, :3] / np.cbrt(np.linalg.det(pose_a[:3, :3])), pose_b[:3, :3] / np.cbrt(np.linalg.det(pose_b[:3, :3]))
@@ -148,9 +142,7 @@ def pose_error_table(gt_class_ids, gt_poses, gt_handle_visibility, pred_poses, d
 
 
 def match_pose(errors: np.ndarray, pred_class_ids, gt_class_ids, max_deg: float, max_cm: float) -> tuple[np.ndarray, np.ndarray]:
-    """One-to-one matching of predictions to ground truth by pose error: each prediction, in order, takes the unmatched ground-truth object
-    of its class with the smallest sum of rotation and translation error, if both are within the limits.
-    Returns the matched prediction of each ground-truth object and the matched object of each prediction (-1 if none)."""
+    """One-to-one matching of predictions to ground truth by smallest pose error within the limits."""
     n_pred, n_gt = len(pred_class_ids), len(gt_class_ids)
     gt_match, pred_match = -np.ones(n_gt), -np.ones(n_pred)
     for i in range(n_pred):
@@ -208,10 +200,7 @@ def match_category(result: dict, category: int, match_iou: float = MATCH_IOU, da
 
 def pose_stage(result: dict, matches: CategoryMatches, pred_poses: np.ndarray | None = None,
                dataset: Dataset = REAL275) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
-    """Pose matching at 5 deg 2 cm among the 3D-matched pairs of one category in one frame.
-
-    `pred_poses` (all predictions of the frame) replaces the predicted poses of `result` if given. Returns the matched prediction of each
-    matched ground-truth object, the scores of the matched predictions, and the matched object of each matched prediction."""
+    """Pose matching at 5 deg 2 cm among the 3D-matched pairs of one category in one frame."""
     poses = np.array(result["pred_RTs"] if pred_poses is None else pred_poses)
     gt_classes = np.asarray(result["gt_class_ids"]).astype(np.int32)[matches.gt_index]
     handle = np.asarray(result["gt_handle_visibility"])[matches.gt_index] if dataset.mug_handle_rule else np.ones(len(matches.gt_index))

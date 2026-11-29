@@ -1,6 +1,4 @@
-"""Figure 3: REAL275 test crops with ground-truth axes (black, solid) and CleanPose axes (orange, dashed). (a) camera, rotation error above 5 deg and
-translation below 2 cm, closest to 8 deg; (b) laptop failing by translation only, translation closest to the median; (c) mug with twist above
-5 deg and swing below 3 deg, (d) the reverse, each closest to the median of its group. Writes fig3_qualitative_examples.pdf and .png."""
+"""Fig. 3: example CleanPose failures on REAL275, with ground-truth axes (black) and predicted axes (orange, dashed)."""
 
 from pathlib import Path
 
@@ -92,7 +90,7 @@ def main() -> None:
         corners = np.array([[sx, sy, sz] for sx in (-.5, .5) for sy in (-.5, .5) for sz in (-.5, .5)]) * extent
         points = project((m.gt_rotation @ corners.T).T + m.gt_translation)
         low, high = points.min(0), points.max(0)
-        if m.category == LAPTOP:  # crop tight around the two axis sets so that the offset between the solid and the dashed axes is visible
+        if m.category == LAPTOP:  # crop tight so the axis offset is visible
             ends = []
             for rotation, translation in ((m.gt_rotation, m.gt_translation), (m.pred_rotation, m.pred_translation)):
                 ends += [project(translation[None])[0]] + [project((rotation @ (np.eye(3)[i] * length) + translation)[None])[0] for i in (0, 1)]

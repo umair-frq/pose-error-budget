@@ -6,7 +6,6 @@ __pycache__/
 *.zip
 tables/
 figures/
-RELEASE_CHECK.md
 predictions/
 data/
 .venv/

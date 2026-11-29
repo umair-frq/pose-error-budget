@@ -1,7 +1,4 @@
-"""Table II: per category and method, the share of failing objects that fail by rotation only, translation only, or both (M1).
-Failure is rotation above 5 deg or translation above 2 cm at 3D matching IoU 0.1; the 10 deg 5 cm and 10 deg 2 cm budgets are computed at IoU 0.1 too.
-
-Writes table2_error_budget.csv (counts and shares per method, category and failure limits)."""
+"""Table II: error budget per category and method (M1)."""
 
 from peb.attribution import error_budget, with_shares
 from peb.config import load_config, make_parser

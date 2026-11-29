@@ -11,9 +11,7 @@ def unit(rt: np.ndarray) -> tuple[np.ndarray, float]:
 
 
 def split(rotation: Rotation) -> tuple[Rotation, Rotation]:
-    """Swing and twist of a rotation, rotation = swing * twist.
-
-    Twist is the rotation about the object y axis (NOCS up axis); swing is the remainder. Accepts a single rotation or a stack of rotations."""
+    """Swing and twist of a rotation (rotation = swing * twist, twist about the object y axis)."""
     q = rotation.as_quat()
     twist_q = np.zeros_like(q)
     twist_q[..., 1], twist_q[..., 3] = q[..., 1], q[..., 3]

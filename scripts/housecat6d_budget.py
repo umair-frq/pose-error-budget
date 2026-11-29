@@ -1,5 +1,4 @@
-"""Optional: AG-Pose on HouseCat6D, 5 deg 2 cm AP per category and error budget at 3D IoU 0.1 (key AG-Pose-HouseCat6D: folder with test_scene1 to
-test_scene5). Writes housecat6d_budget.csv."""
+"""Optional: AP and error budget of AG-Pose on HouseCat6D."""
 
 import numpy as np
 
